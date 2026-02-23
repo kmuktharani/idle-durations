@@ -14,6 +14,7 @@ const mailRoutes = require("./routes/mailRoutes");
 const attendanceRoutes = require("./routes/attendance.routes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const taskRoutes = require("./routes/taskRoutes");
+const idleRoutes = require("./routes/idle.routes");
 const worksheetRoutes = require("./routes/worksheetRoutes");
 const exportRoutes = require("./routes/exportRoutes");
 const startHeartbeatMonitor = require("./services/heartbeatMonitor");
@@ -44,6 +45,7 @@ app.use("/api/tracker", trackerRoutes);
 app.use("/api/mail", mailRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api", idleRoutes);
 app.use("/api/worksheets", worksheetRoutes);
 app.use("/api/export", exportRoutes);
 app.use("/api/attendance", attendanceRoutes);
@@ -73,4 +75,4 @@ mongoose
     .catch((err) => {
         console.error("❌ MongoDB connection failed:", err);
         process.exit(1);
-    });
+    }); 
